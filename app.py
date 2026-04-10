@@ -42,8 +42,11 @@ class DictionaryApp(App):
     def insert_word(self):
         input_widget = self.query_one("#input_word")
         word = input_widget.value
-        size, bh, h = self.main.insert(word=word)
-        self.mount(VerticalGroup(Label(f"Size: {size}"), Label(f"Height: {h}"), Label(f"Black height: {bh}\n")))
+        size, bh, h, inserted = self.main.insert(word=word)
+        if(inserted):
+            self.mount(VerticalGroup(Label(f"Size: {size}"), Label(f"Height: {h}"), Label(f"Black height: {bh}\n")))
+        else: 
+            self.mount(Label("Word already exists!"))
         input_widget.value = ""  
 
     @on(Button.Pressed, "#search")
