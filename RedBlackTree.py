@@ -17,10 +17,10 @@ class Rbt:
     def right_rotate(self,node):
         leftChild=node.left
         node.left=leftChild.right
-        if(leftChild.right!=self.rbt.nil):
+        if(leftChild.right!=self.nil):
             leftChild.right.parent=node
         leftChild.parent=node.parent
-        if(node.parent==self.rbt.nil):
+        if(node.parent==self.nil):
             self.root=leftChild
         elif(node==node.parent.right):
             node.parent.right=leftChild
@@ -34,12 +34,12 @@ class Rbt:
     def left_rotate(self,node):
         rightChild=node.right
         node.right=rightChild.left
-        if(rightChild.left!=self.rbt.nil):
+        if(rightChild.left!=self.nil):
             rightChild.left.parent=node
 
         rightChild.parent=node.parent
 
-        if(node.parent==self.rbt.nil):
+        if(node.parent==self.nil):
             self.root=rightChild
         elif(node==node.parent.left):
             node.parent.left=rightChild
